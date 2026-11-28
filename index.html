@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbfa">
+  <meta name="description" content="Matcha dan coffee latte dengan rasa autentik.">
+  <title>Matcha &amp; Latte Bar | Blog Inertia</title>
+  <style>
+    :root {
+      color: #2c221e;
+      background: #fcfbfa;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(100% - 3rem, 1100px);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      padding: 1.2rem 0;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container,
+    .logo,
+    .nav-links,
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      gap: 0.5rem;
+      color: #3b5323;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .logo-icon {
+      font-size: 1.5rem;
+    }
+
+    .badge {
+      color: #8b5a2b;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: #5b5149;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: #3b5323;
+    }
+
+    .nav-links a:last-child {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      color: #fff;
+      background: #3b5323;
+    }
+
+    .hero {
+      padding: 4.5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      color: #3b5323;
+      background: #eaf0e6;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 1rem 0;
+      color: #1f1917;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .highlight-matcha {
+      color: #4c6d30;
+    }
+
+    .highlight-latte {
+      color: #a0522d;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 0 1.8rem;
+      color: #6b635b;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border: 0;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: #3b5323;
+      box-shadow: 0 4px 14px rgba(59, 83, 35, 0.25);
+    }
+
+    .btn-secondary {
+      color: #5c4033;
+      background: #f0ece1;
+    }
+
+    .drink-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .drink-card {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid #eeebe6;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .matcha-card {
+      border-left: 6px solid #4c6d30;
+    }
+
+    .latte-card {
+      border-left: 6px solid #a0522d;
+    }
+
+    .drink-emoji {
+      padding: 0.8rem;
+      border-radius: 16px;
+      background: #f7f5f0;
+      font-size: 2.4rem;
+    }
+
+    .drink-card h2 {
+      margin: 0 0 0.3rem;
+      color: #1f1917;
+      font-size: 1.15rem;
+    }
+
+    .drink-card p {
+      margin: 0;
+      color: #8b5a2b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .features {
+      padding: 4.5rem 0;
+      background: #fff;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .section-header h2,
+    .cta h2 {
+      margin: 0 0 0.7rem;
+      color: #1f1917;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: #6b635b;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+    }
+
+    .feature-card {
+      padding: 1.7rem;
+      border: 1px solid #eeebe6;
+      border-radius: 16px;
+      background: #fcfbfa;
+      text-align: center;
+    }
+
+    .feature-card .icon {
+      margin-bottom: 0.7rem;
+      font-size: 2.3rem;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.55rem;
+      color: #1f1917;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #6b635b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .community {
+      padding: 4.5rem 0;
+    }
+
+    .community-grid,
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .panel,
+    .post-card {
+      padding: 1.5rem;
+      border: 1px solid #eeebe6;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .panel h3,
+    .post-card h3 {
+      margin: 0 0 0.8rem;
+      color: #1f1917;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0.9rem 0;
+    }
+
+    .field label {
+      color: #4a413a;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid #d8d1c9;
+      border-radius: 10px;
+      color: #2c221e;
+      background: #fff;
+      font: inherit;
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .status {
+      min-height: 1.4rem;
+      margin: 0 0 1rem;
+      color: #4d5545;
+      line-height: 1.5;
+    }
+
+    .status[data-state="error"] {
+      color: #a52a2a;
+    }
+
+    .status[data-state="success"] {
+      color: #2f6b36;
+    }
+
+    .post-card p {
+      color: #514840;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .post-meta {
+      color: #8c837b;
+      font-size: 0.85rem;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .post-actions button,
+    .post-edit-form button {
+      padding: 0.55rem 0.9rem;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .post-edit-form {
+      margin-top: 1rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .cta {
+      max-width: 1050px;
+      margin: 3rem auto;
+      padding: 3.5rem 1.5rem;
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, #3b5323, #233314);
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: #fff;
+    }
+
+    .cta p {
+      margin: 0 auto 1.5rem;
+      color: #e0ead9;
+      line-height: 1.6;
+    }
+
+    .btn-light {
+      color: #3b5323;
+      background: #fff;
+    }
+
+    .footer {
+      padding: 1.5rem 0;
+      color: #8c837b;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-content,
+      .section-header {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .community-grid,
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 2rem, 1100px);
+      }
+
+      .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.35rem;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .logo {
+        font-size: 1.05rem;
+      }
+
+      .hero {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="logo-icon">☕</span>
+        <span>Matcha &amp; Latte <span class="badge">Bar</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#posts">Post</a>
+        <a href="#account">Login / Daftar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="tag">🌿 Premium Blend &amp; Authentic Taste</span>
+          <h1>Temukan Ketenangan dalam <span class="highlight-matcha">Matcha</span> &amp; <span class="highlight-latte">Coffee Latte</span></h1>
+          <p class="hero-desc">
+            Nikmati perpaduan rasa pahit manis matcha ceremonial grade dan kelembutan espresso berpadu susu segar yang diracik khusus untuk harimu.
+          </p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">Jelajahi Menu Minuman</a>
+            <a href="#tentang" class="btn btn-secondary">Tentang Kami</a>
+          </div>
+        </div>
+        <div class="drink-list" id="menu">
+          <article class="drink-card matcha-card">
+            <div class="drink-emoji" aria-hidden="true">🍵</div>
+            <div>
+              <h2>Iced Matcha Latte</h2>
+              <p>Ceremonial Grade · Rp 28.000</p>
+            </div>
+          </article>
+          <article class="drink-card latte-card">
+            <div class="drink-emoji" aria-hidden="true">☕</div>
+            <div>
+              <h2>Caramel Coffee Latte</h2>
+              <p>Arabica Blend · Rp 25.000</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <section class="features" id="tentang">
+      <div class="container">
+        <div class="section-header">
+          <h2>Dua Karakter Rasa, Satu Kepuasan</h2>
+          <p>Pilih mood-mu hari ini: kesegaran teh hijau Jepang atau kehangatan aromatik kopi pilihan.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">🌿</div>
+            <h3>Uji Rasa Matcha Asli</h3>
+            <p>Matcha pilihan dengan warna hijau alami dan rasa creamy yang pas.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">☕</div>
+            <h3>Coffee Latte Sempurna</h3>
+            <p>Biji kopi pilihan yang diracik menjadi espresso dengan crema tebal dan lembut.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Freshly Brewed Daily</h3>
+            <p>Setiap cangkir diracik langsung untuk menjaga kualitas rasa terbaik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="posts">
+      <div class="container">
+        <div class="section-header">
+          <h2>Posting Komunitas</h2>
+          <p>Post yang diterbitkan dapat dibaca oleh semua pengunjung.</p>
+        </div>
+        <p id="posts-status" class="status" role="status" aria-live="polite">Memuat posting...</p>
+        <div id="posts-list" class="posts-grid"></div>
+      </div>
+    </section>
+
+    <section class="community" id="account">
+      <div class="container">
+        <div class="section-header">
+          <h2>Akun dan Post</h2>
+          <p>Daftar atau masuk untuk membuat dan mengelola post milik Anda.</p>
+        </div>
+        <p id="auth-status" class="status" role="status" aria-live="polite"></p>
+        <div id="auth-forms" class="community-grid">
+          <form id="login-form" class="panel">
+            <h3>Masuk</h3>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+
+          <form id="register-form" class="panel">
+            <h3>Daftar</h3>
+            <div class="field">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="register-password">Password (minimal 8 karakter)</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Buat Akun</button>
+          </form>
+        </div>
+
+        <div id="account-panel" class="panel" hidden>
+          <p>Masuk sebagai <strong id="account-email"></strong></p>
+          <button id="logout-button" class="btn btn-secondary" type="button">Logout</button>
+          <form id="create-post-form">
+            <h3>Tulis Post</h3>
+            <div class="field">
+              <label for="post-title">Judul</label>
+              <input id="post-title" name="title" maxlength="150" required>
+            </div>
+            <div class="field">
+              <label for="post-content">Isi post</label>
+              <textarea id="post-content" name="content" maxlength="10000" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Terbitkan Post</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Untuk Pengunjung</h2>
+      <p>Halaman tetap di-host di GitHub Pages. Login, register, dan penyimpanan post memakai backend Supabase dengan aturan akses database.</p>
+      <a href="#posts" class="btn btn-light">Lihat Post</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Matcha &amp; Coffee Latte Bar.</p>
+    </div>
+  </footer>
+  <script src="./supabase-config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
